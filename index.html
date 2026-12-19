@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Қазақтың үш биі</title>
+<meta name="claude:search" content="6-сыныпқа арналған қазақ тілі ашық сабағының мұғалім экранындағы интерактивті платформасы: «Қазақтың үш биі». Мұғалім сабақ кезеңдерін экранға шығарып, тақтада топтармен тапсырма орындатады: ақпарат детективі, төрт сандық, сәйкестендіру, функционалдық сауаттылық, рефлексия. Көгілдір түсті, қазақ оюымен безендірілген, топтардың ұпай тақтасы мен таймері бар сабақ презентациясы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#0d6e7d;--sea2:light-dark(#0a5966,#073f49);--deep:light-dark(#08434d,#04262c);--gold:#ffc23d;--card:light-dark(#ffffff,#10272b);--ink:light-dark(#10282c,#e9f4f5);--mute:light-dark(#4d6a6f,#9fbcc0);--line:light-dark(#d5e6e8,#24474c);--soft:light-dark(#eef7f8,#0b2024);--ok:#1f9d55;--bad:#d64545;--g1:#e8603c;--g2:#2f86d6;--g3:#8a5cd1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:#fff;font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Nunito,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;pointer-events:none;opacity:.09;z-index:0}
+.top{position:sticky;top:0;z-index:20;background:var(--deep);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px clamp(12px,3vw,28px);box-shadow:0 4px 18px #0004}
+.brand{display:flex;gap:10px;align-items:center;font-family:Montserrat;font-weight:800;font-size:18px}
+.brand svg{flex:none}
+.brand small{display:block;font:600 12px Nunito;opacity:.75}
+.timer{display:flex;align-items:center;gap:6px;margin-inline-start:auto;background:#ffffff14;border-radius:14px;padding:4px 6px 4px 14px}
+.timer b{font:800 24px Montserrat;font-variant-numeric:tabular-nums;min-width:3.3ch;text-align:center}
+.timer.low b{color:var(--gold);animation:pulse 1s infinite}
+.timer.end b{color:#ff7a7a}
+.timer button{background:#ffffff1f;color:#fff;min-width:44px;padding:6px 10px}
+@keyframes pulse{50%{opacity:.35}}
+.score{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;background:#ffffff14;border-radius:14px;padding:4px 6px 4px 10px;font-weight:800}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.chip b{font:900 22px Montserrat;min-width:2ch;text-align:center}
+.chip button{min-height:34px;min-width:34px;padding:0;background:#ffffff1f;color:#fff;border-radius:10px;font-weight:900}
+.fs{background:var(--gold);color:#3a2a00;font-weight:900;font-size:20px;min-width:44px;padding:6px 12px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:10px clamp(12px,3vw,28px);background:var(--sea2);position:sticky;top:var(--th,64px);z-index:19;scrollbar-width:thin}
+.steps button{flex:none;background:#ffffff14;color:#fff;font-weight:700;font-size:14px;padding:6px 14px;min-height:40px;white-space:nowrap}
+.steps button[aria-current=true]{background:var(--gold);color:#3a2a00}
+.steps button.done{background:#ffffff30}
+.steps .ph{flex:none;align-self:center;font:800 12px Montserrat;opacity:.6;padding:0 4px 0 10px}
+</style>
+<svg class="bg" aria-hidden="true" width="100%" height="100%"><defs><pattern id="oy" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M60 92V64c0-14-12-22-22-16s-8 20 2 20 10-12 2-12"/><path d="M60 64c0-14 12-22 22-16s8 20-2 20-10-12-2-12"/><path d="M48 100h24M60 28v8"/><circle cx="60" cy="20" r="6"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#oy)"/></svg>
+
+<header class="top" id="top">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc23d"/><g fill="none" stroke="#08434d" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="10"/><path d="M32 4v18M32 42v18M4 32h18M42 32h18M12 12l13 13M39 39l13 13M52 12 39 25M25 39 12 52"/></g></svg>
+    <div>Қазақтың үш биі<small>6-сынып · Қазақ тілі · Ашық сабақ</small></div>
+  </div>
+  <div class="score" id="score"></div>
+  <div class="timer" id="timer" aria-live="off">
+    <b id="tm">7:00</b>
+    <button id="tPlay" aria-label="Таймерді бастау">▶</button>
+    <button id="tReset" aria-label="Таймерді қайта қою">↺</button>
+  </div>
+  <button class="fs" id="full" aria-label="Толық экран" title="Толық экран">⛶</button>
+</header>
+<nav class="steps" id="steps" aria-label="Сабақ кезеңдері"></nav>
+
+<style>
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) clamp(12px,3vw,28px) 120px}
+.slide{display:none;animation:in .45s ease}
+.slide.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#3a2a00;font:800 14px Montserrat;border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.ttl{font-size:clamp(30px,4.6vw,52px);font-weight:900;margin-bottom:12px}
+.lead{font-size:clamp(17px,1.8vw,21px);max-width:62ch;opacity:.92;margin:0 0 22px}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(16px,2.4vw,28px);box-shadow:0 14px 40px #0003}
+.card h3{font-size:20px;margin-bottom:10px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.nav{position:fixed;inset:auto 0 0 0;z-index:18;display:flex;justify-content:space-between;gap:12px;padding:12px clamp(12px,3vw,28px);background:linear-gradient(transparent,#0006 40%)}
+.nav button{background:#fff;color:var(--deep);font-weight:800;padding:10px 22px;box-shadow:0 6px 20px #0004}
+.nav button.next{background:var(--gold);color:#3a2a00}
+.nav span{align-self:center;font-weight:700;opacity:.85}
+.btn{background:var(--sea);color:#fff;font-weight:800}
+.btn.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:#3a2a00}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.desc{margin:0;padding-inline-start:20px}
+.desc li{margin:3px 0}
+.crit{display:grid;gap:8px}
+.crit label{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px;cursor:pointer}
+.crit input{width:22px;height:22px;flex:none;accent-color:var(--sea);margin-top:2px}
+.crit em{font-style:normal;margin-inline-start:auto;font-weight:900;color:var(--sea);white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#ffffff1f;color:#fff;font-weight:800;display:flex;gap:8px;align-items:center}
+.tabs button i{width:12px;height:12px;border-radius:50%}
+.tabs button[aria-selected=true]{background:#fff;color:var(--deep)}
+.note{font-size:13px;opacity:.75;margin-top:10px}
+.small{font-size:14px;color:var(--mute)}
+</style>
+<main id="main">
+
+<!-- 0 Титул -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero .ttl{font-size:clamp(40px,7vw,84px);line-height:1}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:16px;margin:18px 0}
+.meta dt{opacity:.7}.meta dd{margin:0;font-weight:700}
+.trio{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.trio svg{width:100%;height:100%}
+.aims{margin-top:26px}
+.aims li{margin:6px 0}
+</style>
+<section class="slide" data-t="Басы" data-n="Тақырып" data-m="0">
+  <div class="hero">
+    <div>
+      <span class="kick">5-бөлім: Тарихи тұлғалар. Лексика · 21-сабақ</span>
+      <h1 class="ttl">Қазақтың<br>үш биі</h1>
+      <dl class="meta">
+        <dt>Педагог</dt><dd>Конашев П.</dd>
+        <dt>Сынып</dt><dd>6-сынып</dd>
+        <dt>Күні</dt><dd>21.12.2026</dd>
+      </dl>
+      <button class="btn gold" data-go="1">Сабақты бастау →</button>
+    </div>
+    <div class="trio">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Үш би бір шаңырақ астында">
+        <circle cx="200" cy="200" r="190" fill="#ffffff10"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#ffc23d" stroke-width="3" stroke-dasharray="4 10"/>
+        <g id="trioG"></g>
+        <circle cx="200" cy="200" r="46" fill="#ffc23d"/>
+        <g fill="none" stroke="#08434d" stroke-width="5" stroke-linecap="round"><circle cx="200" cy="200" r="16"/><path d="M200 154v30M200 216v30M154 200h30M216 200h30M168 168l20 20M212 212l20 20M232 168l-20 20M188 212l-20 20"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="card aims">
+    <h3>Оқу бағдарламасына сәйкес оқыту мақсаттары</h3>
+    <ul class="desc">
+      <li><b>6.2.4.1</b> — энциклопедия, сөздік, балаларға арналған газет-журналдардан қажетті ақпараттарды алу, авторына сілтеме жасау;</li>
+      <li><b>6.4.3.1</b> — көнерген сөз, эвфемизм, дисфемизм, табу сөздердің қолданыс аясын түсіну және ажырата білу.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 1 Топқа бөлу -->
+<style>
+.bi{position:relative;overflow:hidden;text-align:center;padding-top:22px}
+.bi .av{width:132px;height:132px;margin:0 auto 12px}
+.bi h3{font-size:26px;margin-bottom:4px}
+.bi .z{display:inline-block;font-weight:800;border-radius:999px;padding:3px 12px;color:#fff;font-size:14px;margin-bottom:12px}
+.bi q{display:block;font:800 clamp(18px,2vw,22px) Montserrat;quotes:"«" "»";margin:8px 0 14px}
+.bi .gn{position:absolute;top:14px;inset-inline-start:16px;font:900 14px Montserrat;color:var(--mute)}
+.trait{min-height:48px;display:flex;align-items:center;justify-content:center;background:var(--soft);border-radius:12px;padding:8px 12px;font-weight:700}
+.steps4{counter-reset:s;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:20px;padding:0;list-style:none}
+.steps4 li{counter-increment:s;background:#ffffff17;border-radius:16px;padding:14px 16px 14px 56px;position:relative;font-weight:600}
+.steps4 li::before{content:counter(s);position:absolute;inset-inline-start:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#3a2a00;display:grid;place-items:center;font:900 15px Montserrat}
+</style>
+<section class="slide" data-t="Басы" data-n="Топқа бөлу" data-m="7">
+  <span class="kick">І. Ұйымдастыру кезеңі · 7 минут</span>
+  <h2 class="ttl">Үш би — үш топ</h2>
+  <p class="lead">Сәлемдесу, түгендеу. Әр оқушы үш бидің суреті бар карточканы алып, өз биінің тобына бірігеді.</p>
+  <div class="grid g3" id="biCards"></div>
+  <ol class="steps4">
+    <li>Мұғалім үш бидің суреті бейнеленген карточкаларды таратады.</li>
+    <li>Оқушылар өз карточкасындағы бидің тобына бірігеді.</li>
+    <li>Әр топ өз биінің есімін, бір қасиетін атайды.</li>
+    <li>Топ басшысын сайлап, топ ұранын бірге айтады.</li>
+  </ol>
+</section>
+
+<!-- 2 Психологиялық ахуал -->
+<style>
+.breath{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.breath{grid-template-columns:1fr}}
+.orb{position:relative;width:min(100%,440px);aspect-ratio:1;justify-self:center;display:grid;place-items:center}
+.orb .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffc23d 0 30%,#ffc23d55 31% 55%,transparent 56%);transform:scale(.55);transition:transform 4s ease-in-out}
+.orb.in .ring{transform:scale(1)}
+.orb .w{position:relative;text-align:center;font:900 clamp(24px,3.4vw,40px) Montserrat;color:#3a2a00;max-width:70%}
+.orb .w small{display:block;font:700 16px Nunito;margin-top:8px;opacity:.8}
+.lines{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.lines li{background:#ffffff14;border-radius:14px;padding:12px 16px;font-weight:600;transition:background .3s}
+.lines li.on{background:var(--gold);color:#3a2a00}
+</style>
+<section class="slide" data-t="Басы" data-n="Психологиялық ахуал" data-m="2">
+  <span class="kick">Психологиялық ахуал</span>
+  <h2 class="ttl">«Әдемі ойлай және демала біл»</h2>
+  <div class="breath">
+    <div class="orb" id="orb"><div class="ring"></div><div class="w" id="orbW">Дайынсың ба?<small>Түзу отыр, қолыңды тізеңе қой</small></div></div>
+    <div>
+      <p class="lead">Толқыған кезде асықпай дем алуға үйрен. Түзу отыр, қолдарыңды тізелеріңе салып, көздеріңді жұмыңдар, терең дем алыңдар.</p>
+      <ul class="lines" id="brLines"></ul>
+      <div class="row" style="margin-top:16px"><button class="btn gold" id="brGo">▶ Жаттығуды бастау</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Құндылықтар + мақсат -->
+<style>
+.val{display:flex;gap:16px;align-items:flex-start}
+.val .ic{flex:none;width:58px;height:58px;border-radius:16px;background:var(--soft);display:grid;place-items:center}
+.val h3{margin-bottom:6px}
+.val p{margin:0;color:var(--mute)}
+.goal{margin-top:20px;border-inline-start:6px solid var(--gold)}
+</style>
+<section class="slide" data-t="Басы" data-n="Құндылық пен мақсат" data-m="2">
+  <span class="kick">Сабақ алдындағы құндылық · Жеке тұлғалық даму</span>
+  <h2 class="ttl">Бүгін не үйренеміз?</h2>
+  <div class="grid g3" id="vals"></div>
+  <div class="card goal">
+    <h3>Сабақтың мақсаты</h3>
+    <p style="margin:0">Қазақтың үш биі туралы энциклопедия, сөздік және ақпараттық мәтіндерден қажетті мәліметтерді табады, дереккөз авторына сілтеме жасайды. Көнерген сөз, эвфемизм, дисфемизм, табу сөздерді ажыратып, қолданыс ерекшелігін түсіндіреді.</p>
+  </div>
+</section>
+
+<!-- 4 Ойтүрткі -->
+<style>
+.big-q{font:900 clamp(28px,4.4vw,54px) Montserrat;line-height:1.1;max-width:22ch;margin:6px 0 26px}
+.reveal{display:grid;gap:12px}
+.rv{background:var(--card);color:var(--ink);border-radius:18px;padding:16px 20px;font-weight:700;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:64px;text-align:start;width:100%}
+.rv span{filter:blur(7px);transition:filter .4s;user-select:none}
+.rv.open span{filter:none}
+.rv b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#3a2a00;display:grid;place-items:center;font-family:Montserrat}
+.clap{display:inline-flex;gap:8px;align-items:center}
+</style>
+<section class="slide" data-t="Басы" data-n="Ойтүрткі" data-m="3">
+  <span class="kick">Ойтүрткі</span>
+  <p class="big-q">Неліктен үш биді қазақ халқының бірлігінің символы дейміз?</p>
+  <div class="reveal" id="oyAns"></div>
+  <p class="note">Жауапты басқанда ашылады. Оқушылар сыныптастарының ойына «шапалақ» әдісімен қолдау білдіреді — үздік жауапқа жоғарыдағы «+» арқылы топқа ұпай қосыңыз.</p>
+</section>
+
+<!-- 5 1-тапсырма -->
+<style>
+.det{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.det{grid-template-columns:1fr}}
+.enc{position:relative}
+.enc .hd{display:flex;gap:14px;align-items:center;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.enc .hd svg{flex:none}
+.enc h3{font-size:24px;margin:0}
+.enc .yr{color:var(--mute);font-weight:700}
+.enc p{margin:0 0 10px;font-size:clamp(17px,1.6vw,19px)}
+.enc mark{background:transparent;border-radius:6px;transition:background .3s,box-shadow .3s;color:inherit}
+.keys mark{background:#ffc23d66;box-shadow:0 0 0 3px #ffc23d66}
+.keys mark.src{background:#2f86d633;box-shadow:0 0 0 3px #2f86d633}
+.srcl{margin-top:10px;font-size:15px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+.srcl [contenteditable]{color:var(--ink);font-weight:700;border-bottom:1px dotted var(--mute);outline:none}
+</style>
+<section class="slide" data-t="Ортасы" data-n="1-тапсырма" data-m="18">
+  <span class="kick">1-тапсырма · «Ақпарат детективі» · 18 минут</span>
+  <h2 class="ttl">Ақпарат детективі</h2>
+  <p class="lead">Энциклопедиялық мәтінді оқып, өз биің туралы қажетті ақпаратты ірікте. Автор мен дереккөзді анықтап, топ атынан таныстыр.</p>
+  <div class="tabs" role="tablist" id="t1tabs"></div>
+  <div class="det">
+    <article class="card enc" id="t1text"></article>
+    <div class="grid">
+      <div class="card">
+        <h3>Дескриптор</h3>
+        <ul class="desc"><li>Мәтінді оқиды</li><li>Қажетті ақпаратты іріктейді</li><li>Авторы мен дереккөзін анықтайды</li><li>Топ атынан таныстырады</li></ul>
+        <div class="row" style="margin-top:14px"><button class="btn alt" id="t1key">Жауап кілтін көрсету</button></div>
+      </div>
+      <div class="card">
+        <h3>Бағалау критерийі · <span id="t1sum">0</span>/4</h3>
+        <div class="crit" id="t1crit"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 2-тапсырма -->
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:960px){.lab{grid-template-columns:1fr}}
+.ltext p{margin:0 0 10px;font-size:clamp(16px,1.5vw,18px)}
+.ltext h3{font-size:21px}
+.ltext .w{border-radius:6px;padding:0 3px;cursor:pointer;background:var(--soft);box-shadow:0 0 0 1px var(--line);font-weight:700}
+.ltext .w.pick{background:var(--gold);color:#3a2a00}
+.ltext .w.used{opacity:.45;text-decoration:line-through}
+.chests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.chests{grid-template-columns:1fr}}
+.chest{background:var(--card);color:var(--ink);border-radius:18px;padding:12px;min-height:150px;border:3px dashed transparent;transition:border-color .2s,transform .2s;cursor:pointer;display:flex;flex-direction:column}
+.chest.hot{border-color:var(--gold);transform:scale(1.02)}
+.chest .lid{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.chest .lid svg{flex:none}
+.chest h4{margin:0;font:800 17px Montserrat}
+.chest .def{font-size:13px;color:var(--mute);margin-bottom:6px}
+.drop{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-content:flex-start}
+.tok{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:800;font-size:15px;display:flex;gap:6px;align-items:center;cursor:grab;min-height:40px}
+.tok.ok{border-color:var(--ok);background:#1f9d5522}
+.tok.no{border-color:var(--bad);background:#d6454522}
+.tok button{min-height:24px;min-width:24px;padding:0;background:transparent;color:var(--mute);font-weight:900}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mean{margin-top:12px;display:none}
+.mean.on{display:block}
+.mt{width:100%;border-collapse:collapse;font-size:15px}
+.mt th,.mt td{text-align:start;border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.mt th{color:var(--mute);font-weight:800}
+.hint{background:#ffffff17;border-radius:14px;padding:10px 14px;font-weight:600;margin-bottom:14px}
+</style>
+<section class="slide" data-t="Ортасы" data-n="2-тапсырма" data-m="13">
+  <span class="kick">2-тапсырма · «Тілдік зертхана» · «Төрт сандық» әдісі · 13 минут</span>
+  <h2 class="ttl">Тілдік зертхана: төрт сандық</h2>
+  <p class="hint">Мәтіннен сөзді басып таңда, сосын оны керекті сандыққа бас (немесе тышқанмен сүйреп апар). Барлығы орналасқанда «Тексеру» батырмасын бас.</p>
+  <div class="tabs" role="tablist" id="t2tabs"></div>
+  <div class="lab">
+    <article class="card ltext" id="t2text"></article>
+    <div>
+      <div class="chests" id="chests"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn gold" id="t2check">Тексеру</button>
+        <button class="btn alt" id="t2mean" style="background:#fff">Мағынасын ашу</button>
+        <button class="btn alt" id="t2reset" style="background:#fff">Қайта бастау</button>
+      </div>
+      <div class="card mean" id="t2meanBox"></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Дескриптор</h3><ul class="desc"><li>Мәтінді мұқият оқиды</li><li>Төрт тілдік құбылысқа қатысты сөздерді табады</li><li>Сөздерді кестеге орналастырады</li><li>Әр сөздің мағынасын түсіндіреді</li></ul></div>
+    <div class="card"><h3>Бағалау критерийі · <span id="t2sum">0</span>/4</h3><div class="crit" id="t2crit"></div></div>
+  </div>
+</section>
+
+<!-- 7 ЕББҚ сәйкестендіру -->
+<style>
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,5vw,80px);position:relative}
+.match svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mcol{display:grid;gap:14px;position:relative;z-index:1}
+.mi{background:var(--card);color:var(--ink);border-radius:18px;padding:14px 18px;font:800 clamp(17px,2vw,22px) Montserrat;display:flex;gap:12px;align-items:center;min-height:72px;border:3px solid transparent;text-align:start;width:100%}
+.mi b{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.mi.sel{border-color:var(--gold)}
+.mi.ok{border-color:var(--ok)}
+.mi.no{border-color:var(--bad)}
+</style>
+<section class="slide" data-t="Ортасы" data-n="Сәйкестендіру" data-m="4">
+  <span class="kick">ЕББҚ · Сәйкестендіру</span>
+  <h2 class="ttl">Билерді сипаттамасымен сәйкестендір</h2>
+  <p class="lead">Би есімін бас, сосын оған сай сипаттаманы бас. Сызық пайда болады.</p>
+  <div class="match" id="match">
+    <svg class="ln" id="mLines"></svg>
+    <div class="mcol" id="mL"></div>
+    <div class="mcol" id="mR"></div>
+  </div>
+  <div class="row" style="margin:18px 0">
+    <button class="btn gold" id="mCheck">Тексеру</button>
+    <button class="btn alt" id="mReset" style="background:#fff">Қайта бастау</button>
+    <span id="mRes" style="font-weight:800"></span>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Дескриптор</h3><ul class="desc"><li>Би есімдерін оқиды</li><li>Сипаттамаларын мұқият қарайды</li><li>Дұрыс әріпті тауып, сәйкестендіреді</li></ul></div>
+    <div class="card"><h3>Бағалау критерийі · <span id="t3sum">0</span>/6</h3><div class="crit" id="t3crit"></div></div>
+  </div>
+</section>
+
+<!-- 8 Функционалдық сауаттылық -->
+<style>
+.case{border-inline-start:6px solid var(--gold)}
+.case p{margin:0 0 10px}
+.board{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:18px}
+.board label{display:block;font:800 15px Montserrat;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.board label i{width:12px;height:12px;border-radius:50%}
+.board textarea{width:100%;min-height:150px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font:600 17px/1.5 Nunito;padding:12px;resize:vertical}
+.cnt{font-size:13px;color:var(--mute);margin-top:4px}
+</style>
+<section class="slide" data-t="Ортасы" data-n="Функционалдық сауаттылық" data-m="3">
+  <span class="kick">Функционалдық сауаттылық · 3 минут</span>
+  <h2 class="ttl">«Үш би — бірлік пен әділдіктің үлгісі»</h2>
+  <div class="grid g2">
+    <div class="card case">
+      <h3>Жағдаят</h3>
+      <p>Мектебіңізде «Адал азамат» — біртұтас тәрбие» бағдарламасы аясында «Үш би — бірлік пен әділдіктің үлгісі» атты ақпараттық бұрыш ұйымдастырылмақ. Сізге осы бұрышқа арналған шағын үндеу дайындау тапсырылды.</p>
+      <h3>Тапсырма</h3>
+      <p style="margin:0">Төле би, Қазыбек би, Әйтеке бидің өнегесін негізге алып, сыныптастарыңызды адалдыққа, әділдікке және бірлікке шақыратын <b>3 сөйлем</b> жазыңыз.</p>
+    </div>
+    <div class="card">
+      <h3>Дескриптор</h3>
+      <ul class="desc"><li>Үш бидің бойындағы жақсы қасиеттерді еске түсіреді</li><li>«Адал азамат» ұстанымымен байланыстырады</li><li>Сыныптастарына арнап 3 сөйлемдік үндеу жазады</li></ul>
+      <h3 style="margin-top:14px">Бағалау критерийі · <span id="t4sum">0</span>/2</h3>
+      <div class="crit" id="t4crit"></div>
+    </div>
+  </div>
+  <div class="board" id="fsBoard"></div>
+</section>
+
+<!-- 9 Қорытынды -->
+<section class="slide" data-t="Соңы" data-n="Қорытындылау" data-m="2">
+  <span class="kick">Сабақтың соңы · Қорытындылау</span>
+  <h2 class="ttl">Не білдік?</h2>
+  <div class="reveal" id="sumQ"></div>
+  <div class="card" style="margin-top:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="46" rx="8" fill="#ffc23d"/><path d="M18 26h28M18 36h28M18 46h18" stroke="#08434d" stroke-width="5" stroke-linecap="round"/><rect x="20" y="4" width="24" height="12" rx="4" fill="#0d6e7d"/></svg>
+    <div><h3 style="margin:0">Үйге тапсырма</h3><p style="margin:4px 0 0;font-size:20px;font-weight:800">Оқулықтағы 10-тапсырма</p></div>
+  </div>
+</section>
+
+<!-- 10 Рефлексия -->
+<style>
+.qqq{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.qc{border-radius:22px;padding:18px;color:#1d1d1d;min-height:320px;display:flex;flex-direction:column}
+.qc h3{font-size:30px;margin-bottom:4px}
+.qc p{margin:0 0 12px;font-weight:700;opacity:.8}
+.qc form{display:flex;gap:6px;margin-top:auto}
+.qc input{flex:1;font:600 16px Nunito;border-radius:12px;border:0;padding:10px 12px;min-height:44px;background:#ffffffcc}
+.qc form button{background:#1d1d1d;color:#fff;font-weight:900}
+.notes{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.st{background:#ffffffd9;border-radius:12px;padding:8px 12px;font-weight:700;display:flex;gap:8px;align-items:flex-start;animation:in .35s}
+.st span{flex:1}
+.st button{min-height:24px;padding:0 6px;background:transparent;color:#777}
+</style>
+<section class="slide" data-t="Соңы" data-n="Рефлексия" data-m="2">
+  <span class="kick">Рефлексия · «ҚҚҚ»</span>
+  <h2 class="ttl">Қызық · Қиын · Құнды</h2>
+  <div class="qqq" id="qqq"></div>
+</section>
+
+<!-- 11 Нәтиже -->
+<style>
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:900px;margin:10px auto 0}
+.pd{text-align:center}
+.pd .bar{border-radius:18px 18px 6px 6px;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font:900 clamp(30px,5vw,54px) Montserrat;color:#fff;transition:height 1s cubic-bezier(.2,.8,.2,1);min-height:70px}
+.pd h3{margin:10px 0 2px;font-size:clamp(16px,2vw,22px)}
+.pd small{opacity:.8;font-weight:700}
+.crown{font:900 18px Montserrat;color:var(--gold);min-height:26px}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
+</style>
+<section class="slide" data-t="Соңы" data-n="Нәтиже" data-m="1">
+  <span class="kick">Сабақ қорытындысы</span>
+  <h2 class="ttl" id="winT">Топтардың нәтижесі</h2>
+  <p class="lead">Барлық критерий бойынша ең жоғары балл — 16, оған «шапалақ» бонустары қосылады.</p>
+  <div class="podium" id="podium"></div>
+  <div class="row" style="justify-content:center;margin-top:26px"><button class="btn gold" id="celebrate">Құттықтау!</button><button class="btn alt" id="resetAll" style="background:#fff">Барлық ұпайды тазалау</button></div>
+  <p class="note" style="text-align:center">1-тапсырмадағы энциклопедиялық мәтіндер мен дереккөз атауы оқу мақсатында құрастырылған; дереккөз жолын басып, өзгертуге болады.</p>
+</section>
+
+</main>
+<canvas id="conf"></canvas>
+
+<div class="nav">
+  <button id="prev">← Артқа</button>
+  <span id="pos"></span>
+  <button class="next" id="next">Келесі →</button>
+</div>
+
+<style>#dlg{position:fixed;inset:0;z-index:40;background:#0008;display:grid;place-items:center;padding:16px}#dlg[hidden]{display:none}</style><div id="dlg" hidden>
+  <div class="card" style="max-width:420px;text-align:center">
+    <h3>Барлық ұпай мен жауаптарды тазалау керек пе?</h3>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="dYes" style="background:var(--bad)">Иә, тазалау</button><button class="btn alt" id="dNo">Жоқ</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const G=[
+ {n:'Төле би',f:'Төле Әлібекұлы',z:'Ұлы жүз',c:'var(--g1)',hex:'#e8603c',u:'Бірлік түбі — береке!',tr:'Ел бірлігін сақтаған дана',l:'Т'},
+ {n:'Қазыбек би',f:'Қазыбек Келдібекұлы',z:'Орта жүз',c:'var(--g2)',hex:'#2f86d6',u:'Достық пен татулық — ел байлығы!',tr:'«Қаз дауысты» шешен',l:'Қ'},
+ {n:'Әйтеке би',f:'Әйтеке Байбекұлы',z:'Кіші жүз',c:'var(--g3)',hex:'#8a5cd1',u:'Әділ сөз — елге ортақ!',tr:'Әділдіктің үлгісі',l:'Ә'}];
+
+/* ---------- state ---------- */
+const KEY='ush-bi-v1';
+let S={i:0,c:{},b:[0,0,0],t2:{0:{},1:{},2:{}},m:{},fs:['','',''],q:{k:[],q:[],c:[]},tab1:0,tab2:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const h=window.claude?.hot;
+if(h?.data&&h.data.i!=null)S=Object.assign(S,h.data);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+h?.snapshot?.(()=>S);
+
+/* ---------- avatar ---------- */
+const av=(g,sz=132)=>`<svg class="av" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="${g.hex}"/><circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 6"/><path d="M26 106c4-22 18-30 34-30s30 8 34 30" fill="#fff" fill-opacity=".92"/><path d="M50 78h20l-4 8h-12z" fill="#ffc23d"/><circle cx="60" cy="58" r="16" fill="#f3d2b3"/><path d="M45 62c0 18 8 28 15 28s15-10 15-28c-4 6-9 8-15 8s-11-2-15-8z" fill="#f4f4f4"/><path d="M51 66c3-2 6-2 9 0 3-2 6-2 9 0" stroke="#d8d8d8" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="54" cy="56" r="2" fill="#333"/><circle cx="66" cy="56" r="2" fill="#333"/><path d="M42 46c0-18 8-28 18-28s18 10 18 28z" fill="#b8322a"/><path d="M48 30c4-6 20-6 24 0" stroke="#ffc23d" stroke-width="2.5" fill="none"/><circle cx="60" cy="17" r="3.5" fill="#ffc23d"/><rect x="37" y="42" width="46" height="10" rx="5" fill="#7a5230"/><path d="M40 46h40" stroke="#5c3b1f" stroke-width="2" stroke-dasharray="2 3"/><text x="60" y="100" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="15" fill="${g.hex}">${g.l}</text></svg>`;
+
+/* ---------- title trio ---------- */
+$('#trioG').innerHTML=G.map((g,k)=>{const a=-Math.PI/2+k*2*Math.PI/3,x=200+120*Math.cos(a),y=200+120*Math.sin(a);return `<g transform="translate(${x-52} ${y-52})"><svg width="104" height="104" viewBox="0 0 120 120">${av(g).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g><text x="${x}" y="${y+(k?72:-62)}" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="17">${g.n}</text>`}).join('');
+
+/* ---------- groups ---------- */
+$('#biCards').innerHTML=G.map((g,k)=>`<div class="card bi" style="border-top:8px solid ${g.hex}"><span class="gn">${k+1}-топ</span>${av(g)}<h3>${g.n}</h3><span class="z" style="background:${g.hex}">${g.z}</span><q>${g.u}</q><button class="trait" data-tr="${k}" style="width:100%">Бір қасиеті — басып аш</button></div>`).join('');
+$$('[data-tr]').forEach(b=>b.onclick=()=>{b.textContent=G[b.dataset.tr].tr});
+
+/* ---------- breathing ---------- */
+const BR=[['Ойша','«Мен арыстанмын»'],['Дауыстап','«Мен құспын»'],['Дауыстап','«Мен гүлмін»'],['Дауыстап','«Мен сабырлымын»']];
+$('#brLines').innerHTML=BR.map(b=>`<li>${b[0]}: ${b[1]} — деп деміңді ішке ал, сыртқа шығар</li>`).join('');
+let brT=[];
+$('#brGo').onclick=()=>{brT.forEach(clearTimeout);brT=[];const o=$('#orb'),w=$('#orbW'),li=$$('#brLines li');let t=0;
+ BR.forEach((b,k)=>{brT.push(setTimeout(()=>{li.forEach((l,j)=>l.classList.toggle('on',j===k));o.classList.add('in');w.innerHTML=`${b[1]}<small>${b[0]} · дем ал…</small>`},t));t+=4000;brT.push(setTimeout(()=>{o.classList.remove('in');w.innerHTML=`${b[1]}<small>…демді шығар</small>`},t));t+=4000});
+ brT.push(setTimeout(()=>{li.forEach(l=>l.classList.remove('on'));w.innerHTML='Сенің қолыңнан бәрі келеді!<small>Көздеріңді ашыңдар</small>'},t))};
+
+/* ---------- values ---------- */
+const V=[['Өзін-өзі дамыту','Білімін үнемі жетілдіру, жаңа дағдыларды меңгеру, жеке қабілеттерін дамытуға ұмтылу.','M12 44l12-12 8 8 16-18M38 22h10v10'],
+['Табандылық пен мақсатқа ұмтылу','Алдына нақты мақсат қоя білу, қиындықтарға мойымай, бастаған ісін соңына дейін жеткізу.','M30 8a22 22 0 1 0 0.1 0M30 18a12 12 0 1 0 0.1 0M30 28v4'],
+['Өзін-өзі бағалау және жетілдіру','Өз мүмкіндіктерін дұрыс бағалау, кемшіліктерін мойындау, жетістіктерінен қорытынды шығару.','M10 40l14 8 26-34M10 22l8 6']];
+$('#vals').innerHTML=V.map(v=>`<div class="card val"><div class="ic"><svg width="34" height="34" viewBox="0 0 60 60" fill="none" stroke="#0d6e7d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="${v[2]}"/></svg></div><div><h3>${v[0]}</h3><p>${v[1]}</p></div></div>`).join('');
+
+/* ---------- reveal lists ---------- */
+const rv=(id,arr)=>{$(id).innerHTML=arr.map((a,k)=>`<button class="rv" data-q="${a[0]?1:0}"><b>${k+1}</b><div>${a[0]?`<div style="font-size:20px;margin-bottom:4px">${a[0]}</div>`:''}<span>${a[1]}</span></div></button>`).join('');$$(id+' .rv').forEach(b=>b.onclick=()=>b.classList.toggle('open'))};
+rv('#oyAns',[['','Үшеуі үш жүздің — Ұлы жүз, Орта жүз, Кіші жүздің өкілдері болған.'],['','Тәуке хан тұсында бірлесіп «Жеті жарғы» заңдарын жасауға қатысқан.'],['','Жоңғар шапқыншылығы кезінде елді бірлікке, татулыққа шақырған.']]);
+rv('#sumQ',[['Қазақтың үш биін атаңыз.','Төле би, Қазыбек би, Әйтеке би.'],['Үш биді біріктіретін ортақ қасиет қандай?','Әділдік, шешендік, ел бірлігін ойлау, халықты татулыққа шақыру.'],['Билерден қандай өнеге алдыңыз?','Әділ сөйлеу, үлкенді сыйлау, дөрекі сөз айтпау, бірлікті сақтау (оқушылардың өз пікірі).']]);
+
+/* ---------- criteria & scores ---------- */
+const CR={
+ t1:['Би туралы бірінші нақты ақпаратты анықтайды|1','Би туралы екінші нақты ақпаратты анықтайды|1','Ақпаратты жинақтап, ел бірлігіне қосқан үлесін түсіндіреді|1','Дереккөздің атауы мен авторын көрсетеді|1'],
+ t2:['Мәтіннен көнерген сөзді табады|1','Эвфемизмді анықтайды|1','Дисфемизмді анықтайды|1','Табу сөзді анықтайды|1'],
+ t3:['Төле биді сипаттамасымен сәйкестендіреді|2','Қазыбек биді сипаттамасымен сәйкестендіреді|2','Әйтеке биді сипаттамасымен сәйкестендіреді|2'],
+ t4:['Үш бидің өнегелі қасиеттерін атайды|1','Адалдық, әділдік және бірлік құндылықтарын насихаттайтын үндеу жазады|1']};
+const grpSel={t1:()=>S.tab1,t2:()=>S.tab2,t3:()=>S.tab3??0,t4:()=>S.tab4??0};
+const total=g=>{let s=S.b[g]||0;for(const t in CR)CR[t].forEach((c,j)=>{if(S.c[`${t}.${g}.${j}`])s+=+c.split('|')[1]});return s};
+function drawScore(){
+ $('#score').innerHTML=G.map((g,k)=>`<div class="chip" title="${g.n} тобы"><i style="background:${g.hex}"></i>${g.n.split(' ')[0]}<b>${total(k)}</b><button data-b="${k}" data-d="-1" aria-label="${g.n} тобынан ұпай алу">−</button><button data-b="${k}" data-d="1" aria-label="${g.n} тобына ұпай қосу">+</button></div>`).join('');
+ $$('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b;S.b[k]=Math.max(0,(S.b[k]||0)+ +b.dataset.d);save();drawScore();drawPodium()});
+ document.documentElement.style.setProperty('--th',$('#top').offsetHeight+'px');
+}
+function drawCrit(t){
+ const box=$('#'+t+'crit');
+ const g=grpSel[t]();
+ const pick=(t==='t3'||t==='t4')?`<div class="tabs" style="margin-bottom:4px">${G.map((x,k)=>`<button class="btn alt" data-cg="${k}" style="${k===g?`background:${x.hex};color:#fff;border-color:${x.hex}`:''}">${k+1}-топ</button>`).join('')}</div>`:`<div class="small">Бағаланатын топ: <b style="color:${G[g].hex}">${G[g].n}</b></div>`;
+ box.innerHTML=pick+CR[t].map((c,j)=>{const[a,p]=c.split('|'),id=`${t}.${g}.${j}`;return `<label><input type="checkbox" id="c-${id}" data-c="${id}" ${S.c[id]?'checked':''}><span>${a}</span><em>${p} балл</em></label>`}).join('');
+ box.querySelectorAll('[data-c]').forEach(i=>i.onchange=()=>{S.c[i.dataset.c]=i.checked;save();drawScore();sumCrit(t);drawPodium()});
+ box.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{S[t==='t3'?'tab3':'tab4']=+b.dataset.cg;save();drawCrit(t)});
+ sumCrit(t);
+}
+const sumCrit=t=>{const g=grpSel[t]();$('#'+t+'sum').textContent=CR[t].reduce((s,c,j)=>s+(S.c[`${t}.${g}.${j}`]?+c.split('|')[1]:0),0)};
+
+/* ---------- task 1 ---------- */
+const T1=[
+ {y:'1663 — 1756',p:[`<mark>Төле Әлібекұлы — Ұлы жүздің биі</mark>, мемлекет қайраткері, шешен. Ол қазіргі Жамбыл облысындағы Шу өңірінде дүниеге келген. Жастайынан тапқырлығымен, әділ сөзімен танылып, <mark>15 жасында-ақ би атанған</mark> деседі.`,`Төле би Тәуке хан тұсында Қазыбек, Әйтеке билермен бірге <mark>«Жеті жарғы» заңдар жинағын жасауға қатысқан</mark>. Жоңғар шапқыншылығы кезінде <mark>ел ішіндегі дау-жанжалды тоқтатып, халықты бірлікке шақырған</mark>. «Бірлік болмай, тірлік болмас» деген сөз осы бидің ұстанымын жақсы көрсетеді.`,`Төле би Ташкент қаласында жерленген.`]},
+ {y:'1667 — 1764',p:[`<mark>Қазыбек Келдібекұлы — Орта жүздің биі</mark>, атақты шешен, дипломат. Сырдария өзенінің бойында туған. Дауысы зор, сөзі өткір болғандықтан, халық оны <mark>«Қаз дауысты Қазыбек»</mark> деп атаған.`,`Қазыбек би жоңғар қонтайшысының ордасына елші болып барып, <mark>тұтқынға түскен қазақтарды елге қайтарған</mark>. Ол Төле, Әйтеке билермен бірге <mark>«Жеті жарғыны» жасауға атсалысып</mark>, қазақ халқының намысын қорғап, үш жүздің татулығын нығайтты.`,`Қазыбек би Түркістандағы Қожа Ахмет Ясауи кесенесінде жерленген.`]},
+ {y:'1644 — 1700',p:[`<mark>Әйтеке Байбекұлы — Кіші жүздің биі</mark>, шешен, әділ билігімен танылған қайраткер. Қазіргі Өзбекстан жеріндегі Нұрата маңында дүниеге келген. Жас кезінен-ақ <mark>тапқыр сөзімен, әділ шешімімен</mark> ел құрметіне бөленген.`,`Әйтеке би Тәуке ханның кеңесшісі болып, Төле, Қазыбек билермен бірге <mark>«Жеті жарғы» заңдарын құрастыруға қатысқан</mark>. Ол <mark>ру мен жүз арасындағы дауларды әділ шешіп, халықты бірлікке үндеген</mark>.`,`Әйтеке би Нұрата қаласында жерленген.`]}];
+const SRC=['«Ұлы дала тұлғалары» оқушыларға арналған анықтамалық','«Қазақтың ұлы билері» балалар энциклопедиясы','«Дала данагөйлері» анықтамалық мәтіні'];
+function t1(){
+ $('#t1tabs').innerHTML=G.map((g,k)=>`<button role="tab" aria-selected="${k===S.tab1}" data-t1="${k}"><i style="background:${g.hex}"></i>${k+1}-топ: ${g.n}</button>`).join('');
+ $$('[data-t1]').forEach(b=>b.onclick=()=>{S.tab1=+b.dataset.t1;save();t1();drawCrit('t1')});
+ const g=G[S.tab1],d=T1[S.tab1];
+ $('#t1text').innerHTML=`<div class="hd">${av(g,64).replace('class="av"','')}<div><h3>${g.n}</h3><div class="yr">${g.f} · ${d.y}</div></div></div>${d.p.map(p=>`<p>${p}</p>`).join('')}<div class="srcl">Дереккөз: <mark class="src"><span contenteditable="true" data-src="${S.tab1}">${(S.src&&S.src[S.tab1])||SRC[S.tab1]}</span></mark>. Құрастырған: <mark class="src"><span contenteditable="true" data-au="${S.tab1}">${(S.au&&S.au[S.tab1])||'П. Конашев'}</span></mark></div>`;
+ $$('[data-src],[data-au]').forEach(e=>e.oninput=()=>{const k=e.dataset.src?'src':'au';S[k]=S[k]||{};S[k][e.dataset.src??e.dataset.au]=e.textContent;save()});
+}
+$('#t1key').onclick=e=>{const on=$('#t1text').classList.toggle('keys');e.target.textContent=on?'Жауап кілтін жасыру':'Жауап кілтін көрсету'};
+
+/* ---------- task 2 ---------- */
+const CH=[{k:'kon',n:'Көнерген сөз',d:'Қазір қолданыстан шыққан, бұрынғы ұғым атаулары',hex:'#c58b2a'},{k:'evf',n:'Эвфемизм',d:'Дөрекі не ауыр сөздің жұмсартылған баламасы',hex:'#1f9d55'},{k:'dis',n:'Дисфемизм',d:'Адамды кемсітетін, дөрекі сөз',hex:'#d64545'},{k:'tab',n:'Табу',d:'Наным-сенім бойынша тура атауға тыйым салынған сөздің орнына айтылатын сөз',hex:'#6b5bd6'}];
+const T2=[
+ {t:'«Төле би — ел бірлігінің тірегі»',p:[`Төле би — қазақ халқының бірлігін сақтауға зор үлес қосқан әйгілі шешендердің бірі. Ол ел ішіндегі дау-дамайды әділ шешіп, халықты татулыққа шақырған. Ертеде ел басқару ісінде [болыс|kon], [уәзір|kon], [жасауыл|kon] сияқты қызмет иелері болған. Олар халықтың тұрмыс-тіршілігіне араласып, ел басқару ісіне қатысқан.`,`Төле би адамдардың бір-біріне құрметпен қарауын ерекше бағалаған. Бірде ауылға бір қарияның [дүниеден өткені|evf] туралы хабар жетеді. Жұрт қаралы үйге жиналып, көңіл айтады. Осы кезде бір адам ашуға беріліп, қарсыласын [«оңбаған»|dis] деп кемсітеді. Би оған сөздің қадірін түсіндіріп, адамдарды бір-бірін сыйлауға шақырады.`,`Қазақ халқы бұрын қасқырды тікелей атамай, [«ит-құс»|tab] деп атаған. Бұл — халықтың көне наным-сенімінен туған сөз қолданысы. Төле би де ел арасындағы татулық пен сыйластықты сақтаудың маңызын жоғары қойған.`]},
+ {t:'«Қазыбек би — ұлт намысын қорғаған шешен»',p:[`Қазыбек би — қазақ халқының көрнекті биі, әйгілі шешен. Ол ел арасындағы дауларды шешіп қана қоймай, қазақ халқының намысын қорғаған. Бұрынғы заманда ел басқару жүйесінде [уәзір|kon], [болыс|kon], [жасауыл|kon] секілді қызмет атаулары қолданылған. Қазыбек би ел басқарған адамдардың әділ болуын талап еткен.`,`Бір күні ауыл адамдары бір мәселе бойынша келісе алмай, бидің алдына келеді. Олардың бірі қарсыласын [«ақымақ»|dis] деп кемсітіп, ашуға бой алдырады. Қазыбек би мұндай дөрекі сөздің ел ішіндегі татулыққа зиян келтіретінін ескертеді. Сол кезде ауылға бір адамның [бақилық болғаны|evf] туралы хабар жетеді. Жиналған жұрт [марқұмның|evf] отбасына көңіл айтып, қолдау көрсетеді.`,`Қазақ халқы ертеде кейбір аңдардың атын тура атамай, оларды басқа сөздермен атаған. Мысалы, қасқырды [«ит-құс»|tab] деп атау дәстүрі болған. Мұндай сөздер халықтың наным-сенімімен байланысты қалыптасқан.`]},
+ {t:'«Әйтеке би — әділдіктің үлгісі»',p:[`Әйтеке би — қазақтың үш ұлы биінің бірі. Ол әділдігімен, тапқырлығымен және шешендігімен танылған. Ел ішіндегі дауларды шешуде әділ сөз айтып, халықты бірлікке үндеген. Ертеде [болыс|kon], [уәзір|kon], [жасауыл|kon] сияқты қызмет атаулары ел басқару жүйесінде қолданылған.`,`Бірде екі адам жер мәселесіне байланысты дауласып, бір-біріне дөрекі сөздер айтады. Біреуі қарсыласын [«сұмырай»|dis] деп кемсітеді. Әйтеке би олардың сөзін тыңдап, ашумен айтылған ауыр сөздің адам арасындағы сыйластықты жоятынын түсіндіреді. Сол уақытта ауыл адамдары бір қарияның [қайтыс болғанын|evf] естіп, оның отбасына көңіл айтуға барады.`,`Қазақ халқы қасқырды кейде [«ит-құс»|tab] деп атаған. Себебі бұрынғы адамдар кейбір аңдардың атын тура атаудан сақтанған. Әйтеке би ел ішіндегі татулықты сақтаудың, үлкенді сыйлаудың және әділ сөйлеудің маңызын үнемі насихаттаған.`]}];
+const MEAN={'болыс':'Патшалық Ресей тұсында болыстықты (бірнеше ауылды) басқарған лауазымды адам','уәзір':'Хан жанындағы кеңесші, бас министр','жасауыл':'Хан, би, болыс жанындағы бұйрық орындаушы, күзетші','дүниеден өткені':'«Өлді» сөзінің жұмсартылған, сыпайы баламасы','бақилық болғаны':'«Өлді» сөзінің жұмсартылған баламасы («бақи дүниеге кетті»)','марқұмның':'Қайтыс болған адамды құрметпен атау','қайтыс болғанын':'«Өлді» сөзінің сыпайы баламасы','«оңбаған»':'Адамды кемсіту үшін айтылған дөрекі сөз','«ақымақ»':'Адамның ақылын кемсітетін дөрекі сөз','«сұмырай»':'Адамды жамандап, кемсітетін ауыр сөз','«ит-құс»':'Қасқырдың атын тура атамау үшін айтылған табу сөз'};
+let pick=null;
+function t2(){
+ const k=S.tab2,d=T2[k],st=S.t2[k]=S.t2[k]||{};
+ $('#t2tabs').innerHTML=G.map((g,j)=>`<button role="tab" aria-selected="${j===k}" data-t2="${j}"><i style="background:${g.hex}"></i>${j+1}-топ: ${g.n}</button>`).join('');
+ $$('[data-t2]').forEach(b=>b.onclick=()=>{S.tab2=+b.dataset.t2;pick=null;save();t2();drawCrit('t2');$('#t2meanBox').classList.remove('on')});
+ let n=0;
+ $('#t2text').innerHTML=`<h3>${d.t}</h3>`+d.p.map(p=>`<p>${p.replace(/\[([^|]+)\|(\w+)\]/g,(m,w,c)=>{const id='w'+(n++);return `<span class="w${st[id]?' used':''}" draggable="true" tabindex="0" role="button" data-w="${id}" data-a="${c}">${w}</span>`})}</p>`).join('');
+ const words={};$$('#t2text .w').forEach(e=>words[e.dataset.w]={w:e.textContent,a:e.dataset.a});
+ $('#chests').innerHTML=CH.map(c=>`<div class="chest" data-ch="${c.k}" tabindex="0" role="button" aria-label="${c.n} сандығы"><div class="lid"><svg width="38" height="34" viewBox="0 0 40 36" aria-hidden="true"><rect x="2" y="12" width="36" height="22" rx="4" fill="${c.hex}"/><path d="M2 14c0-8 6-12 18-12s18 4 18 12z" fill="${c.hex}" opacity=".8"/><rect x="16" y="14" width="8" height="9" rx="2" fill="#ffc23d"/></svg><h4>${c.n}</h4></div><div class="def">${c.d}</div><div class="drop">${Object.entries(st).filter(([i,v])=>v===c.k).map(([i])=>`<span class="tok" data-tk="${i}">${words[i]?.w||''}<button data-rm="${i}" aria-label="Алып тастау">×</button></span>`).join('')}</div></div>`).join('');
+ $$('#t2text .w').forEach(e=>{
+  const sel=()=>{if(st[e.dataset.w])return;$$('#t2text .w').forEach(x=>x.classList.remove('pick'));pick=e.dataset.w;e.classList.add('pick')};
+  e.onclick=sel;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();sel()}};
+  e.ondragstart=ev=>{pick=e.dataset.w;ev.dataTransfer.setData('text',e.dataset.w)}});
+ $$('.chest').forEach(c=>{
+  const put=()=>{if(!pick)return;st[pick]=c.dataset.ch;pick=null;save();t2()};
+  c.onclick=ev=>{if(ev.target.closest('[data-rm]'))return;put()};c.onkeydown=ev=>{if(ev.key==='Enter')put()};
+  c.ondragover=ev=>{ev.preventDefault();c.classList.add('hot')};c.ondragleave=()=>c.classList.remove('hot');
+  c.ondrop=ev=>{ev.preventDefault();c.classList.remove('hot');pick=ev.dataTransfer.getData('text')||pick;put()}});
+ $$('[data-rm]').forEach(b=>b.onclick=()=>{delete st[b.dataset.rm];save();t2()});
+ $('#t2meanBox').innerHTML=`<h3>Сөздердің мағынасы</h3><table class="mt"><thead><tr><th>Сөз түрі</th><th>Мәтіннен тапқан сөз</th><th>Мағынасы</th></tr></thead><tbody>${CH.map(c=>{const ws=[...new Set(Object.values(words).filter(w=>w.a===c.k).map(w=>w.w))];return ws.map((w,j)=>`<tr>${j?'<td></td>':`<td><b style="color:${c.hex}">${c.n}</b></td>`}<td><b>${w}</b></td><td>${MEAN[w]||''}</td></tr>`).join('')}).join('')}</tbody></table>`;
+ t2.words=words;
+}
+$('#t2check').onclick=()=>{const st=S.t2[S.tab2],w=t2.words;const all=Object.keys(w).length,done=Object.keys(st).length;
+ $$('.tok').forEach(t=>{const id=t.dataset.tk;t.classList.add(w[id].a===st[id]?'ok':'no')});
+ if(done<all){$('#t2check').textContent=`Тағы ${all-done} сөз қалды`;setTimeout(()=>$('#t2check').textContent='Тексеру',2200)}
+ else{CH.forEach((c,j)=>{const ok=Object.keys(w).filter(i=>w[i].a===c.k).every(i=>st[i]===c.k);S.c[`t2.${S.tab2}.${j}`]=ok});save();drawCrit('t2');drawScore();drawPodium()}};
+$('#t2mean').onclick=()=>$('#t2meanBox').classList.toggle('on');
+$('#t2reset').onclick=()=>{S.t2[S.tab2]={};CR.t2.forEach((c,j)=>delete S.c[`t2.${S.tab2}.${j}`]);save();t2();drawCrit('t2');drawScore()};
+
+/* ---------- task 3 match ---------- */
+const ML=['Төле би','Қазыбек би','Әйтеке би'],MR=[['А','Орта жүздің биі'],['Ә','Кіші жүздің биі'],['Б','Ұлы жүздің биі']],MA={0:2,1:0,2:1};
+let mSel=null;
+function mt(){
+ $('#mL').innerHTML=ML.map((n,k)=>`<button class="mi${mSel===k?' sel':''}" data-ml="${k}">${av(G[k],40).replace('class="av"','style="flex:none"')}${n}</button>`).join('');
+ $('#mR').innerHTML=MR.map((r,k)=>`<button class="mi" data-mr="${k}"><b>${r[0]}</b>${r[1]}</button>`).join('');
+ $$('[data-ml]').forEach(b=>b.onclick=()=>{mSel=+b.dataset.ml;mt()});
+ $$('[data-mr]').forEach(b=>b.onclick=()=>{if(mSel==null)return;const r=+b.dataset.mr;for(const k in S.m)if(S.m[k]===r)delete S.m[k];S.m[mSel]=r;mSel=null;save();mt()});
+ requestAnimationFrame(lines);
+}
+function lines(){const box=$('#match'),sv=$('#mLines');if(!box.offsetWidth)return;const R=box.getBoundingClientRect();
+ sv.innerHTML=Object.entries(S.m).map(([l,r])=>{const a=$(`[data-ml="${l}"]`).getBoundingClientRect(),b=$(`[data-mr="${r}"]`).getBoundingClientRect();const x1=a.right-R.left,y1=a.top+a.height/2-R.top,x2=b.left-R.left,y2=b.top+b.height/2-R.top;return `<path d="M${x1} ${y1}C${(x1+x2)/2} ${y1} ${(x1+x2)/2} ${y2} ${x2} ${y2}" stroke="#ffc23d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="7" fill="#ffc23d"/><circle cx="${x2}" cy="${y2}" r="7" fill="#ffc23d"/>`}).join('')}
+const mRO=new ResizeObserver(lines);mRO.observe($('#match'));
+$('#mCheck').onclick=()=>{let ok=0;ML.forEach((n,k)=>{const good=S.m[k]===MA[k];if(good)ok++;const el=$(`[data-ml="${k}"]`);el.classList.add(good?'ok':'no');if(S.m[k]!=null)$(`[data-mr="${S.m[k]}"]`).classList.add(good?'ok':'no')});
+ $('#mRes').textContent=ok===3?'Барлығы дұрыс! Төле — Б, Қазыбек — А, Әйтеке — Ә':`${ok}/3 дұрыс. Қайта ойланып көр!`};
+$('#mReset').onclick=()=>{S.m={};mSel=null;$('#mRes').textContent='';save();mt()};
+
+/* ---------- FS board ---------- */
+$('#fsBoard').innerHTML=G.map((g,k)=>`<div><label for="fs${k}"><i style="background:${g.hex}"></i>${k+1}-топ үндеуі</label><textarea id="fs${k}" data-fs="${k}" placeholder="Сыныптастар! Төле бидей бірлікті сақтайық…">${(S.fs[k]||'').replace(/</g,'&lt;')}</textarea><div class="cnt" id="fc${k}"></div></div>`).join('');
+const cnt=k=>{const t=S.fs[k]||'',n=t.split(/[.!?]+/).filter(s=>s.trim().split(/\s+/).length>=3).length;$('#fc'+k).textContent=`${n}/3 сөйлем`};
+$$('[data-fs]').forEach(t=>{cnt(t.dataset.fs);t.oninput=()=>{S.fs[t.dataset.fs]=t.value;save();cnt(t.dataset.fs)}});
+
+/* ---------- reflection ---------- */
+const QQ=[['k','Қызық','Бүгінгі сабақта сізге не қызық болды?','#ffd166'],['q','Қиын','Қандай тапсырманы орындау қиын болды?','#ff9f8a'],['c','Құнды','Бүгінгі сабақтан қандай пайдалы ой түйдіңіз?','#8ee0c2']];
+function qq(){$('#qqq').innerHTML=QQ.map(q=>`<div class="qc" style="background:${q[3]}"><h3>${q[1]}</h3><p>${q[2]}</p><div class="notes">${(S.q[q[0]]||[]).map((t,j)=>`<div class="st"><span></span><button data-del="${q[0]}.${j}" aria-label="Өшіру">×</button></div>`).join('')}</div><form data-f="${q[0]}"><input id="qi-${q[0]}" placeholder="Оқушы пікірі…" aria-label="${q[1]}"><button aria-label="Қосу">+</button></form></div>`).join('');
+ QQ.forEach(q=>$$(`#qqq .qc`)[QQ.indexOf(q)].querySelectorAll('.st span').forEach((s,j)=>s.textContent=S.q[q[0]][j]));
+ $$('[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input'),v=i.value.trim();if(!v)return;(S.q[f.dataset.f]=S.q[f.dataset.f]||[]).push(v);save();qq();$('#qi-'+f.dataset.f).focus()});
+ $$('[data-del]').forEach(b=>b.onclick=()=>{const[k,j]=b.dataset.del.split('.');S.q[k].splice(+j,1);save();qq()})}
+
+/* ---------- podium ---------- */
+function drawPodium(){const t=G.map((g,k)=>total(k)),mx=Math.max(...t,1),top=Math.max(...t);
+ $('#podium').innerHTML=G.map((g,k)=>`<div class="pd"><div class="crown">${t[k]===top&&top>0?'★ Көшбасшы':''}</div><div class="bar" style="background:${g.hex};height:${70+200*t[k]/mx}px">${t[k]}</div><h3>${g.n}</h3><small>${g.z}</small></div>`).join('');
+ const w=G.filter((g,k)=>t[k]===top&&top>0);$('#winT').textContent=w.length===1?`Жеңімпаз — ${w[0].n} тобы!`:w.length>1?'Тең нәтиже — бәрі жарайсыңдар!':'Топтардың нәтижесі'}
+
+/* ---------- confetti ---------- */
+function confetti(){const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,c:['#ffc23d','#e8603c','#2f86d6','#8a5cd1','#fff'][Math.floor(Math.random()*5)]}));let f=0;
+ (function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin((p.y+p.r*40)/40)*1.5;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.y/30+p.r);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<260)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})()}
+$('#celebrate').onclick=confetti;
+$('#resetAll').onclick=()=>{$('#dlg').hidden=false;$('#dNo').focus()};
+$('#dNo').onclick=()=>$('#dlg').hidden=true;
+$('#dYes').onclick=()=>{S.c={};S.b=[0,0,0];S.t2={0:{},1:{},2:{}};S.m={};S.fs=['','',''];S.q={k:[],q:[],c:[]};save();$('#dlg').hidden=true;boot()};
+
+/* ---------- timer ---------- */
+let tLeft=0,tRun=null,tNone=false;
+const tShow=()=>{if(tNone){$('#tm').textContent='—';$('#timer').classList.remove('low','end');return}const m=Math.floor(tLeft/60),s=tLeft%60;$('#tm').textContent=`${m}:${String(s).padStart(2,'0')}`;const T=$('#timer');T.classList.toggle('low',tLeft>0&&tLeft<=60);T.classList.toggle('end',tLeft===0)};
+const tSet=m=>{clearInterval(tRun);tRun=null;tNone=!m;tLeft=m*60;$('#tPlay').textContent='▶';tShow()};
+$('#tPlay').onclick=()=>{if(tRun){clearInterval(tRun);tRun=null;$('#tPlay').textContent='▶';return}if(!tLeft)return;$('#tPlay').textContent='❚❚';tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);tShow();if(!tLeft){clearInterval(tRun);tRun=null;$('#tPlay').textContent='▶'}},1000)};
+$('#tReset').onclick=()=>tSet(+slides[S.i].dataset.m);
+
+/* ---------- navigation ---------- */
+const slides=$$('.slide');
+function stepsNav(){let ph='';$('#steps').innerHTML=slides.map((s,k)=>{let o='';if(s.dataset.t!==ph){ph=s.dataset.t;o=`<span class="ph">${ph}</span>`}return o+`<button data-go="${k}" aria-current="${k===S.i}" class="${k<S.i?'done':''}">${s.dataset.n}</button>`}).join('');
+ $$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));$('#steps [aria-current=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
+function go(k){S.i=Math.max(0,Math.min(slides.length-1,k));slides.forEach((s,j)=>s.classList.toggle('on',j===S.i));save();stepsNav();tSet(+slides[S.i].dataset.m);
+ $('#pos').textContent=`${S.i+1} / ${slides.length}`;$('#prev').style.visibility=S.i?'visible':'hidden';$('#next').style.visibility=S.i<slides.length-1?'visible':'hidden';
+ scrollTo({top:0});if(slides[S.i].querySelector('#match'))requestAnimationFrame(lines);if(slides[S.i].querySelector('#podium'))drawPodium()}
+$('#prev').onclick=()=>go(S.i-1);$('#next').onclick=()=>go(S.i+1);
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(S.i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(S.i-1)});
+$('#full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('resize',()=>{document.documentElement.style.setProperty('--th',$('#top').offsetHeight+'px')});
+
+function boot(){drawScore();t1();t2();mt();qq();['t1','t2','t3','t4'].forEach(drawCrit);$$('[data-fs]').forEach(t=>{t.value=S.fs[t.dataset.fs]||'';cnt(t.dataset.fs)});drawPodium();go(S.i)}
+boot();
+}
+</script>
+</body>
+</html>
